@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Report Lost Item</title>
+    <style>
+        body {
+          font-family: Arial, sans-serif;
+          background: linear-gradient(to bottom right, #e0f2ff, #ffffff);
+          margin: 0;
+          padding: 0;
+          display: flex;
+          justify-content: center;
+          align-items: center;
+          height: 100vh;
+        }
+        .container {
+          width: 100%;
+          max-width: 600px;
+          background-color: #fff;
+          border-radius: 12px;
+          box-shadow: 0 0 20px rgba(0, 0, 0, 0.1);
+          padding: 30px;
+          box-sizing: border-box;
+        }
+        h2 {
+          margin-bottom: 20px;
+          color: #2c3e50;
+          text-align: center;
+        }
+        label {
+          font-weight: bold;
+          display: block;
+          margin-top: 15px;
+          margin-bottom: 5px;
+          color: #2c3e50;
+        }
+        input[type="text"],
+        textarea,
+        select {
+          width: 100%;
+          padding: 12px;
+          border: 1px solid #ccc;
+          border-radius: 8px;
+          margin-bottom: 20px;
+          box-sizing: border-box;
+          font-size: 14px;
+        }
+        .submit-btn {
+          width: 100%;
+          background-color: #3498db;
+          color: white;
+          border: none;
+          padding: 12px;
+          border-radius: 8px;
+          cursor: pointer;
+          font-size: 16px;
+        }
+        .submit-btn:hover {
+          background-color: #2980b9;
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <h2>Report a Lost Item</h2>
+    <form id="lostItemForm" action="/report-lost" method="POST">
+        <label for="description">Item Description</label>
+        <textarea id="description" name="description" required placeholder="Describe the lost item..."></textarea>
+
+        <label for="category">Category</label>
+        <select id="category" name="category" required>
+            <option value="">Select a category</option>
+            <option value="electronics">Electronics</option>
+            <option value="clothing">Clothing</option>
+            <option value="accessories">Accessories</option>
+            <option value="documents">Documents</option>
+            <option value="other">Others</option>
+        </select>
+
+        <label for="contactInfo">Contact Info</label>
+        <input type="text" id="contactInfo" name="contactInfo" required placeholder="Enter your contact details" />
+
+        <button type="submit" class="submit-btn">Submit</button>
+    </form>
+</div>
+</body>
+</html>

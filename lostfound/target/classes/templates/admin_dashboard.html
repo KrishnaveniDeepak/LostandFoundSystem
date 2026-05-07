@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+  <title>Admin Dashboard</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #f4f4f9;
+      margin: 20px;
+      color: #333;
+    }
+
+    h1 {
+      text-align: center;
+      color: #2d3e50;
+    }
+
+    .container {
+      background-color: white;
+      padding: 20px;
+      border-radius: 10px;
+      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+      margin: 20px auto;
+      width: 80%;
+      max-width: 1000px;
+    }
+
+    .item-header {
+      background-color: #4CAF50;
+      color: white;
+      padding: 10px;
+      border-radius: 8px;
+      margin-bottom: 15px;
+    }
+
+    .item-info {
+      margin: 10px 0;
+    }
+
+    .accept-button {
+      background-color: #059669;
+      color: white;
+      border: none;
+      padding: 10px 20px;
+      border-radius: 5px;
+      cursor: pointer;
+      text-align: center;
+      margin-top: 10px;
+    }
+
+    .accept-button:hover {
+      background-color: #045d48;
+    }
+
+    .notification {
+      color: green;
+      font-weight: bold;
+      display: none;
+      margin-top: 10px;
+    }
+
+    .logout {
+      text-align: center;
+      margin-top: 30px;
+    }
+
+    a {
+      text-decoration: none;
+      color: #4CAF50;
+      font-weight: bold;
+    }
+
+    a:hover {
+      color: #333;
+    }
+  </style>
+</head>
+<body>
+
+<h1>Admin Dashboard</h1>
+
+<div class="container" th:if="${#maps.isEmpty(matchedItems)}">
+  <p>No matches found in your location.</p>
+</div>
+
+<div class="container" th:each="entry : ${matchedItems}">
+  <h3 class="item-header">Lost Item: <span th:text="${entry.key.description}"></span></h3>
+
+  <div class="item-info">
+    <p><strong>Category:</strong> <span th:text="${entry.key.category}"></span></p>
+    <p><strong>Contact Info:</strong> <span th:text="${entry.key.contactInfo}"></span></p>
+  </div>
+
+  <h4>Matching Found Items:</h4>
+  <ul>
+    <li th:each="foundItem : ${entry.value}">
+      <span th:text="${foundItem.description}"></span> |
+      <span th:text="${foundItem.category}"></span>
+      <button class="accept-button" th:onclick="'acceptItem(' + ${foundItem.id} + ')'" >Accept</button>
+      <div id="notification-${foundItem.id}" class="notification">Notification sent to user!</div>
+    </li>
+  </ul>
+</div>
+
+
+
+<script>
+  function acceptItem(foundItemId) {
+    // Display notification
+    const notificationDiv = document.getElementById(`notification-${foundItemId}`);
+    if (notificationDiv) {
+      notificationDiv.style.display = 'block';
+    }
+
+    // Logic to send a notification to the user (can be expanded to send a real notification)
+    alert('Notification sent to the user.');
+  }
+</script>
+
+</body>
+</html>

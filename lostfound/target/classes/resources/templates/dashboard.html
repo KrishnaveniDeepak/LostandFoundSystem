@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TRACKback Dashboard</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gradient-to-br from-blue-50 to-white min-h-screen">
+
+
+<nav class="bg-white shadow-md sticky top-0 z-50">
+  <div class="container mx-auto px-6 py-4 flex justify-between items-center">
+    <div class="flex items-center space-x-3">
+      <div class="bg-blue-600 p-2 rounded-full">
+        <!-- Updated Logo -->
+        <img src="https://api.dicebear.com/7.x/initials/svg?seed=TB&backgroundColor=blue&fontSize=40" alt="TRACKback Logo" class="h-10 w-10 rounded-full" />
+      </div>
+      <h1 class="text-2xl font-bold text-gray-800">TRACKback</h1>
+    </div>
+  </div>
+</nav>
+
+
+<div th:if="${message}" class="container mx-auto px-6 mt-6">
+  <div class="bg-green-100 border border-green-400 text-green-700 px-4 py-3 rounded relative" role="alert">
+    <strong class="font-bold">Success!</strong>
+    <span class="block sm:inline" th:text="${message}"></span>
+  </div>
+</div>
+
+
+<h2 class="text-4xl pb-7 font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-blue-600 to-purple-600 text-center m-7">
+  Welcome back, <span th:text="${username}">Student</span>!
+</h2>
+
+
+<section class="container mx-auto px-6 py-8 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-2 gap-6">
+  <!-- Row 1: Report Lost & Found -->
+  <div class="bg-white p-6 rounded-xl shadow hover:shadow-lg transition">
+    <h3 class="text-xl font-semibold text-orange-600 mb-2">Report Lost Item</h3>
+    <p class="text-gray-600">Quickly add a new report for an item you've lost.</p>
+    <a href="/reportlost" class="text-orange-500 mt-3 inline-block hover:underline">Report Now →</a>
+  </div>
+
+  <div class="bg-white p-6 rounded-xl shadow hover:shadow-lg transition">
+    <h3 class="text-xl font-semibold text-green-600 mb-2">Report Found Item</h3>
+    <p class="text-gray-600">Submit details of an item you've found on campus.</p>
+    <a href="/reportfound" class="text-green-500 mt-3 inline-block hover:underline">Report Now →</a>
+  </div>
+</section>
+
+<section class="container mx-auto px-6 py-4 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+
+  <div class="bg-white p-6 rounded-xl shadow hover:shadow-lg transition">
+    <h3 class="text-xl font-semibold text-blue-600 mb-2">My Lost Items</h3>
+    <p class="text-gray-600">View all items you've reported as lost.</p>
+    <a href="/mylostitems" class="text-blue-600 mt-3 inline-block hover:underline">View Details →</a>
+  </div>
+
+  <div class="bg-white p-6 rounded-xl shadow hover:shadow-lg transition">
+    <h3 class="text-xl font-semibold text-green-600 mb-2">My Found Items</h3>
+    <p class="text-gray-600">Check the list of items you've found and submitted.</p>
+    <a href="/myfounditems" class="text-green-600 mt-3 inline-block hover:underline">View Details →</a>
+  </div>
+
+  <div class="bg-white p-6 rounded-xl shadow hover:shadow-lg transition">
+    <h3 class="text-xl font-semibold text-purple-600 mb-2">Matches Found</h3>
+    <p class="text-gray-600">AI-matched items based on your lost/found reports.</p>
+    <a href="/viewmatches?email=your_email@gmail.com" class="text-purple-600 mt-3 inline-block hover:underline">View Matches →</a>
+  </div>
+</section>
+
+<section class="container mx-auto px-6 py-8 text-center">
+  <h2 class="text-3xl font-semibold text-gray-800">How It Works</h2>
+  <p class="mt-4 text-gray-600">Follow these simple steps to track and report lost or found items:</p>
+
+  <div class="mt-8 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+    <div class="bg-white p-6 rounded-xl shadow hover:shadow-lg transition">
+      <h3 class="text-xl font-semibold text-blue-600 mb-2">Step 1: Report an Item</h3>
+      <p class="text-gray-600">Lost or found an item? Quickly submit details with photos for accurate identification.</p>
+    </div>
+
+    <div class="bg-white p-6 rounded-xl shadow hover:shadow-lg transition">
+      <h3 class="text-xl font-semibold text-green-600 mb-2">Step 2: Match Items</h3>
+      <p class="text-gray-600">The system will use AI to match found items with your lost reports for easy identification.</p>
+    </div>
+
+    <div class="bg-white p-6 rounded-xl shadow hover:shadow-lg transition">
+      <h3 class="text-xl font-semibold text-purple-600 mb-2">Step 3: Retrieve Your Item</h3>
+      <p class="text-gray-600">Once a match is found, verify item details and arrange pickup with the admin.</p>
+    </div>
+  </div>
+</section>
+
+
+<footer class="bg-gray-900 text-white text-center py-8 mt-10">
+  <p class="text-gray-300">&copy; 2024 TRACKback. Connecting Campuses, Recovering Memories.</p>
+  <div class="mt-4 space-x-6">
+    <a href="#" class="text-blue-300 hover:text-white">Privacy Policy</a>
+    <a href="#" class="text-blue-300 hover:text-white">Terms of Service</a>
+    <a href="#" class="text-blue-300 hover:text-white">Contact</a>
+  </div>
+</footer>
+
+</body>
+</html>

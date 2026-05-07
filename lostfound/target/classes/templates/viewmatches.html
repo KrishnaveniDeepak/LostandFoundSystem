@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>View Matches</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #E6D7F7;
+      margin: 20px;
+    }
+    .match-container {
+      background-color: white;
+      padding: 20px;
+      margin-bottom: 48px;
+      border-radius: 10px;
+      box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+      width: 401px;
+    }
+    .match-header {
+      font-size: 20px;
+      margin-bottom: 10px;
+      font-weight: bold;
+      color: #333;
+    }
+    .item {
+      margin-left: 1px;
+      margin-bottom: 28px;
+      color: #555;
+    }
+    .claim-form {
+      margin-top: 19px;
+      background-color: #efecec;
+      padding: 25px;
+      border-radius: 10px;
+    }
+    .claim-form input[type="text"], .claim-form input[type="file"] {
+      width: 97%;
+      padding: 11px;
+      margin-bottom: 22px;
+      border: 2px solid #7a7a7ad1;
+      border-radius: 11px;
+    }
+    .claim-button {
+      padding: 16px 20px;
+      background-color: #059669;
+      color: white;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+      width: 97%;
+      text-align: center;
+      margin-top: 32px;
+    }
+    #login-form {
+      background: white;
+      padding: 20px;
+      border-radius: 10px;
+      width: 350px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.2);
+      margin-bottom: 30px;
+    }
+    #login-form input {
+      width: 95%;
+      padding: 10px;
+      margin-bottom: 15px;
+      border: 1px solid #ccc;
+      border-radius: 8px;
+    }
+    #login-form button {
+      padding: 12px 20px;
+      background-color: #059669;
+      color: white;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      width: 100%;
+    }
+  </style>
+</head>
+<body>
+
+<h1>Matched Lost and Found Items</h1>
+
+<div id="login-form">
+  <h2>Login to View Matches</h2>
+  <input type="email" id="email" placeholder="Enter your email" required><br>
+  <input type="password" id="password" placeholder="Enter your password" required><br>
+  <button onclick="loadMatches()">Login</button>
+</div>
+
+<div id="matches"></div>
+
+<script>
+  async function loadMatches() {
+    const email = document.getElementById('email').value;
+    const password = document.getElementById('password').value;
+
+    if (!email || !password) {
+      alert("Both email and password are required!");
+      return;
+    }
+
+    try {
+      const response = await fetch(`/match/viewmatches?email=${encodeURIComponent(email)}&password=${encodeURIComponent(password)}`);
+      if (!response.ok) {
+        throw new Error("Failed to fetch matches.");
+      }
+
+      const data = await response.json();
+      const matchesDiv = document.getElementById('matches');
+      matchesDiv.innerHTML = '';
+
+      document.getElementById('login-form').style.display = 'none';
+
+      if (Object.keys(data).length === 0) {
+        matchesDiv.innerHTML = '<p>No matches found.</p>';
+        return;
+      }
+
+      for (const lostItem in data) {
+        const matchContainer = document.createElement('div');
+        matchContainer.className = 'match-container';
+
+        const header = document.createElement('div');
+        header.className = 'match-header';
+        header.textContent = `Lost Item: ${lostItem}`;
+        matchContainer.appendChild(header);
+
+        const foundItems = data[lostItem];
+        foundItems.forEach(foundItem => {
+          const itemDiv = document.createElement('div');
+          itemDiv.className = 'item';
+          itemDiv.innerHTML = `
+            Found Item: ${foundItem.name || 'Unknown Item'} (Description: ${foundItem.description || 'No description available'})
+            <br><br>
+            <button class="claim-button" id="claimBtn-${foundItem.id}" onclick="showClaimForm(${foundItem.id})">Claim Item</button>
+          `;
+          matchContainer.appendChild(itemDiv);
+        });
+
+        matchesDiv.appendChild(matchContainer);
+      }
+
+    } catch (error) {
+      console.error('Failed to load matches:', error);
+      alert('Failed to load matches.');
+    }
+  }
+
+  function showClaimForm(foundItemId) {
+    const claimButton = document.getElementById(`claimBtn-${foundItemId}`);
+    const itemDiv = claimButton.parentElement;
+    let existingForm = itemDiv.querySelector('.claim-form');
+
+    if (!existingForm) {
+      const claimForm = document.createElement('div');
+      claimForm.className = 'claim-form';
+      claimForm.id = `claimForm-${foundItemId}`;
+
+      claimForm.innerHTML = `
+        <h3>Claim Found Item</h3>
+        <label for="uniqueProperty${foundItemId}">Unique Property (e.g., serial number):</label>
+        <input type="text" id="uniqueProperty${foundItemId}" name="uniqueProperty" required />
+
+        <label for="receipt${foundItemId}">Upload Receipt (optional):</label>
+        <input type="file" id="receipt${foundItemId}" name="receipt" accept="image/*" />
+
+        <button class="claim-button" onclick="submitClaimForm(${foundItemId})">Submit Claim</button>
+      `;
+      itemDiv.appendChild(claimForm);
+    } else {
+      existingForm.style.display = existingForm.style.display === 'none' ? 'block' : 'none';
+    }
+  }
+
+  function submitClaimForm(foundItemId) {
+    const uniqueProperty = document.getElementById(`uniqueProperty${foundItemId}`).value;
+    const receiptFile = document.getElementById(`receipt${foundItemId}`).files[0];
+
+    if (!uniqueProperty) {
+      alert('Please enter the unique property!');
+      return;
+    }
+
+    const formData = new FormData();
+    formData.append('uniqueProperty', uniqueProperty);
+    if (receiptFile) {
+      formData.append('receipt', receiptFile);
+    }
+
+    fetch(`/claim/${foundItemId}`, {
+      method: 'POST',
+      body: formData,
+    })
+    .then(response => response.json())
+    .then(data => {
+      alert('Claim submitted successfully!');
+
+
+      const claimButton = document.getElementById(`claimBtn-${foundItemId}`);
+      if (claimButton) {
+        claimButton.textContent = 'Claim Again';
+      }
+
+
+      const claimForm = document.getElementById(`claimForm-${foundItemId}`);
+      if (claimForm) {
+        claimForm.style.display = 'none';
+      }
+    })
+    .catch(error => {
+      console.error('Error submitting claim:', error);
+      alert('Error submitting claim.');
+    });
+  }
+</script>
+
+</body>
+</html>

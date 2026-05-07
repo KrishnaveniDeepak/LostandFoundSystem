@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="UTF-8">
+  <title>My Found Items - TRACKback</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="min-h-screen bg-gradient-to-br from-blue-50 to-white p-6">
+
+<div class="max-w-4xl mx-auto">
+  <h1 class="text-3xl font-bold text-blue-600 mb-6 pb-2 border-b-2 border-blue-200">My Found Items</h1>
+
+  <div th:if="${#lists.isEmpty(foundItems)}" class="text-center text-lg text-red-500">
+    <p>No found items reported yet.</p>
+  </div>
+
+  <div th:unless="${#lists.isEmpty(foundItems)}" class="space-y-6">
+    <table class="min-w-full bg-white shadow-md rounded-lg overflow-hidden">
+      <thead>
+      <tr class="bg-blue-200">
+        <th class="py-3 px-6 text-left text-sm font-medium text-gray-700">Item Description</th>
+        <th class="py-3 px-6 text-left text-sm font-medium text-gray-700">Category</th>
+        <th class="py-3 px-6 text-left text-sm font-medium text-gray-700">Location</th>
+      </tr>
+      </thead>
+      <tbody>
+      <tr th:each="item : ${foundItems}">
+        <td class="py-3 px-6 text-sm text-gray-800" th:text="${item.description}">Item Description</td>
+        <td class="py-3 px-6 text-sm text-gray-800" th:text="${item.category}">Category</td>
+        <td class="py-3 px-6 text-sm text-gray-800" th:text="${item.location}">Location</td>
+      </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="mt-8 text-center">
+    <a href="/dashboard" class="text-blue-600 hover:text-blue-800 font-semibold">← Back to Dashboard</a>
+  </div>
+</div>
+
+</body>
+</html>*

@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>Report Found Item</title>
+    <style>
+        body {
+          font-family: sans-serif;
+          background: linear-gradient(to bottom right, #ebf8ff, #ffffff);
+          display: flex;
+          justify-content: center;
+          align-items: center;
+          min-height: 100vh;
+          padding: 20px;
+        }
+        .container {
+          background: white;
+          max-width: 500px;
+          width: 100%;
+          padding: 30px;
+          border-radius: 20px;
+          box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+        h2 {
+          text-align: center;
+          margin-bottom: 23px;
+        }
+        textarea, select {
+          width: 100%;
+          padding: 10px;
+          margin-bottom: 15px;
+          border: 2px solid #ccc;
+          border-radius: 10px;
+          font-size: 1rem;
+        }
+        button {
+          padding: 10px 20px;
+          background: #059669;
+          color: white;
+          border: none;
+          border-radius: 10px;
+          cursor: pointer;
+          width: 100%;
+        }
+        label {
+          display: block;
+          margin-bottom: 5px;
+          font-weight: normal;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h2>Report Found Item</h2>
+
+    <form action="/report-found" method="POST">
+
+        <label for="description">Item Description</label>
+        <textarea id="description" name="description" placeholder="Describe the found item..." required></textarea>
+
+        <label for="category">Item Category</label>
+        <select id="category" name="category" required>
+            <option value="">Select Category</option>
+            <option value="electronics">Electronics</option>
+            <option value="clothing">Clothing</option>
+            <option value="accessories">Accessories</option>
+            <option value="documents">Documents</option>
+            <option value="others">Others</option>
+        </select>
+
+        <label for="location">Drop-off Location</label>
+        <select id="location" name="location" required>
+            <option value="">Select Location</option>
+            <option value="Library">Library</option>
+            <option value="Reception Desk">Reception Desk</option>
+            <option value="Office">Office</option>
+        </select>
+
+        <button type="submit">Submit Found Item</button>
+
+    </form>
+</div>
+
+</body>
+</html>
